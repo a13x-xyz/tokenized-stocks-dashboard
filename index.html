@@ -43,13 +43,25 @@
   .chart-card h4 { color: #00c853; margin-bottom: 8px; font-size: 1rem; }
   .range-note { font-size: 0.75rem; color: #9aa0a6; margin-top: 6px; }
   
-  .big-chart-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin: 20px 0; }
-  @media (min-width: 900px) { .big-chart-grid { grid-template-columns: 1fr 1fr; } }
-  .big-chart-card { background: #121c28; padding: 20px; border-radius: 16px; border: 1px solid #2d3748; }
-  .big-chart-card h3 { color: #00c853; margin: 0 0 6px; font-size: 1.25rem; }
-  .chart-meta { color: #9aa0a6; font-size: 0.85rem; margin-bottom: 12px; }
-  .big-year-chart { width: 100%; height: auto; max-height: 220px; border-radius: 8px; }
-  .range-legend { font-size: 0.8rem; color: #9aa0a6; margin-top: 10px; line-height: 1.5; }
+  
+  @media (min-width: 900px) {  }
+  
+  
+  
+  
+  
+  
+  
+
+  
+  .big-chart-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 24px 0; }
+  @media (min-width: 1100px) { .big-chart-grid { grid-template-columns: 1fr 1fr; } }
+  .big-chart-card { background: #121c28; padding: 24px; border-radius: 16px; border: 1px solid #2d3748; }
+  .big-chart-card h3 { color: #00c853; margin: 0 0 8px; font-size: 1.4rem; }
+  .chart-meta { color: #9aa0a6; font-size: 0.9rem; margin-bottom: 14px; line-height: 1.4; }
+  .big-year-chart { width: 100%; height: auto; max-height: 280px; border-radius: 10px; }
+  .time-note { background: #1a2e1a; padding: 10px 14px; border-radius: 8px; margin: 12px 0 8px; font-size: 0.9rem; color: #4caf50; font-weight: 500; }
+  .range-legend { font-size: 0.82rem; color: #9aa0a6; margin-top: 8px; line-height: 1.6; }
   .leg.green { color: #00c853; font-weight: 600; }
   .leg.blue { color: #2196f3; font-weight: 600; }
 
@@ -151,503 +163,660 @@
 
 
   
+  
   <div class="section">
     <h2>📈 Годовые графики и возможные диапазоны</h2>
-    <p>Крупные графики по каждому активу за последний год. Показаны <b>максимум</b>, <b>минимум</b>, старт и текущая цена. Цветные полосы — примерные диапазоны, которые могли бы работать большую часть года на Uniswap V3 (с подписями цен).</p>
-    <div class="note">Иллюстрация на основе публичных 52-недельных экстремумов. Для реальной торговли используй точные данные и бэктест.</div>
+    <p>Крупные годовые графики (2026) с временной шкалой. Показаны максимум, минимум (с примерным месяцем), старт и текущая цена. Диапазоны подписаны цифрами. Внизу — оценка, сколько примерно месяцев цена находилась внутри диапазона.</p>
+    <div class="note">Иллюстрация на основе публичных 52-недельных экстремумов. Времена минимума/максимума приблизительные. Для реальной торговли используй точные данные и бэктест.</div>
     <div class="big-chart-grid">
       
     <div class="big-chart-card">
       <h3>TSLA — Tesla</h3>
-      <div class="chart-meta">Год: старт $420 → мин $297 → макс $499 → сейчас $425</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="95" width="210" height="13" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="107" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $342 – $374</text>
+      <div class="chart-meta">Год 2026: старт $420 → мин $297 (июль) → макс $499 (дек 25) → сейчас $425</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="56" width="210" height="38" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="68" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $378 – $468</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="115" width="260" height="29" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="129" fill="#00c853" font-size="11" font-weight="700">$333 – $389</text>
+        
+        <rect x="30" y="79" width="260" height="37" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="93" fill="#2196f3" font-size="11" font-weight="700">$386 – $459</text>
         
         <!-- Price path -->
-        <path d="M 30,76 L 80,127 L 160,43 L 220,74" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,99 L 100,161 L 180,59 L 260,96" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $499</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $499</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">дек 25</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $297</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $297</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">июль</text>
         
         <!-- Current -->
-        <circle cx="220" cy="74" r="5" fill="#00c853"/>
-        <text x="200" y="66" fill="#00c853" font-size="10" font-weight="700">Сейчас $425</text>
+        <circle cx="260" cy="96" r="6" fill="#00c853"/>
+        <text x="200" y="86" fill="#00c853" font-size="12" font-weight="700">Сейчас $425</text>
         
         <!-- Start -->
-        <circle cx="30" cy="76" r="3" fill="#9aa0a6"/>
-        <text x="5" y="70" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="99" r="4" fill="#9aa0a6"/>
+        <text x="8" y="93" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около июль и дек 25</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>NVDA — NVIDIA</h3>
-      <div class="chart-meta">Год: старт $180 → мин $110 → макс $243 → сейчас $150</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="82" width="210" height="36" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="94" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $126 – $182</text>
+      <div class="chart-meta">Год 2026: старт $180 → мин $110 (сен) → макс $243 (янв) → сейчас $150</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="71" width="210" height="40" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="83" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $135 – $198</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="100" width="260" height="52" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="114" fill="#00c853" font-size="11" font-weight="700">$123 – $190</text>
+        
+        <rect x="30" y="96" width="260" height="43" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="110" fill="#2196f3" font-size="11" font-weight="700">$138 – $194</text>
         
         <!-- Price path -->
-        <path d="M 30,83 L 80,127 L 160,43 L 220,102" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,107 L 100,161 L 180,59 L 260,131" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $243</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $243</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">янв</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $110</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $110</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">сен</text>
         
         <!-- Current -->
-        <circle cx="220" cy="102" r="5" fill="#00c853"/>
-        <text x="200" y="94" fill="#00c853" font-size="10" font-weight="700">Сейчас $150</text>
+        <circle cx="260" cy="131" r="6" fill="#00c853"/>
+        <text x="200" y="121" fill="#00c853" font-size="12" font-weight="700">Сейчас $150</text>
         
         <!-- Start -->
-        <circle cx="30" cy="83" r="3" fill="#9aa0a6"/>
-        <text x="5" y="77" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="107" r="4" fill="#9aa0a6"/>
+        <text x="8" y="101" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около сен и янв</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>QQQ — Invesco QQQ</h3>
-      <div class="chart-meta">Год: старт $620 → мин $540 → макс $720 → сейчас $656</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="127" width="210" height="38" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="139" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $621 – $540</text>
+      <div class="chart-meta">Год 2026: старт $620 → мин $540 (апр) → макс $720 (ноя) → сейчас $656</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="42" width="210" height="77" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="54" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $558 – $722</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="149" width="260" height="25" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="163" fill="#00c853" font-size="11" font-weight="700">$605 – $562</text>
+        
+        <rect x="30" y="65" width="260" height="79" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="79" fill="#2196f3" font-size="11" font-weight="700">$570 – $708</text>
         
         <!-- Price path -->
-        <path d="M 30,90 L 80,127 L 160,43 L 220,73" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,116 L 100,161 L 180,59 L 260,95" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $720</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $720</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">ноя</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $540</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $540</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">апр</text>
         
         <!-- Current -->
-        <circle cx="220" cy="73" r="5" fill="#00c853"/>
-        <text x="200" y="65" fill="#00c853" font-size="10" font-weight="700">Сейчас $656</text>
+        <circle cx="260" cy="95" r="6" fill="#00c853"/>
+        <text x="200" y="85" fill="#00c853" font-size="12" font-weight="700">Сейчас $656</text>
         
         <!-- Start -->
-        <circle cx="30" cy="90" r="3" fill="#9aa0a6"/>
-        <text x="5" y="84" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="116" r="4" fill="#9aa0a6"/>
+        <text x="8" y="110" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около апр и ноя</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>META — Meta</h3>
-      <div class="chart-meta">Год: старт $650 → мин $480 → макс $780 → сейчас $633</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="98" width="210" height="9" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="110" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $552 – $585</text>
+      <div class="chart-meta">Год 2026: старт $650 → мин $480 (май) → макс $780 (сен) → сейчас $633</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="61" width="210" height="41" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="73" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $570 – $715</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="118" width="260" height="24" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="132" fill="#00c853" font-size="11" font-weight="700">$538 – $608</text>
+        
+        <rect x="30" y="85" width="260" height="41" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="99" fill="#2196f3" font-size="11" font-weight="700">$582 – $702</text>
         
         <!-- Price path -->
-        <path d="M 30,79 L 80,127 L 160,43 L 220,84" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,103 L 100,161 L 180,59 L 260,109" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $780</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $780</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">сен</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $480</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $480</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">май</text>
         
         <!-- Current -->
-        <circle cx="220" cy="84" r="5" fill="#00c853"/>
-        <text x="200" y="76" fill="#00c853" font-size="10" font-weight="700">Сейчас $633</text>
+        <circle cx="260" cy="109" r="6" fill="#00c853"/>
+        <text x="200" y="99" fill="#00c853" font-size="12" font-weight="700">Сейчас $633</text>
         
         <!-- Start -->
-        <circle cx="30" cy="79" r="3" fill="#9aa0a6"/>
-        <text x="5" y="73" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="103" r="4" fill="#9aa0a6"/>
+        <text x="8" y="97" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около май и сен</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>MU — Micron</h3>
-      <div class="chart-meta">Год: старт $280 → мин $200 → макс $850 → сейчас $724</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="70" width="210" height="53" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="82" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $230 – $638</text>
+      <div class="chart-meta">Год 2026: старт $280 → мин $200 (янв) → макс $850 (ноя) → сейчас $724</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="50" width="210" height="71" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="62" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $252 – $796</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="88" width="260" height="70" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="102" fill="#00c853" font-size="11" font-weight="700">$224 – $663</text>
+        
+        <rect x="30" y="69" width="260" height="83" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="83" fill="#2196f3" font-size="11" font-weight="700">$258 – $782</text>
         
         <!-- Price path -->
-        <path d="M 30,117 L 80,127 L 160,43 L 220,59" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,149 L 100,161 L 180,59 L 260,78" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $850</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $850</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">ноя</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $200</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $200</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">янв</text>
         
         <!-- Current -->
-        <circle cx="220" cy="59" r="5" fill="#00c853"/>
-        <text x="200" y="51" fill="#00c853" font-size="10" font-weight="700">Сейчас $724</text>
+        <circle cx="260" cy="78" r="6" fill="#00c853"/>
+        <text x="200" y="68" fill="#00c853" font-size="12" font-weight="700">Сейчас $724</text>
         
         <!-- Start -->
-        <circle cx="30" cy="117" r="3" fill="#9aa0a6"/>
-        <text x="5" y="111" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="149" r="4" fill="#9aa0a6"/>
+        <text x="8" y="143" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около янв и ноя</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>AMZN — Amazon</h3>
-      <div class="chart-meta">Год: старт $230 → мин $180 → макс $280 → сейчас $253</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="102" width="210" height="3" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="114" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $207 – $210</text>
+      <div class="chart-meta">Год 2026: старт $230 → мин $180 (март) → макс $280 (окт) → сейчас $253</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="44" width="210" height="60" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="56" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $207 – $278</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="122" width="260" height="16" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="136" fill="#00c853" font-size="11" font-weight="700">$202 – $218</text>
+        
+        <rect x="30" y="66" width="260" height="63" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="80" fill="#2196f3" font-size="11" font-weight="700">$212 – $273</text>
         
         <!-- Price path -->
-        <path d="M 30,85 L 80,127 L 160,43 L 220,66" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,110 L 100,161 L 180,59 L 260,86" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $280</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $280</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">окт</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $180</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $180</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">март</text>
         
         <!-- Current -->
-        <circle cx="220" cy="66" r="5" fill="#00c853"/>
-        <text x="200" y="58" fill="#00c853" font-size="10" font-weight="700">Сейчас $253</text>
+        <circle cx="260" cy="86" r="6" fill="#00c853"/>
+        <text x="200" y="76" fill="#00c853" font-size="12" font-weight="700">Сейчас $253</text>
         
         <!-- Start -->
-        <circle cx="30" cy="85" r="3" fill="#9aa0a6"/>
-        <text x="5" y="79" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="110" r="4" fill="#9aa0a6"/>
+        <text x="8" y="104" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около март и окт</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>COIN — Coinbase</h3>
-      <div class="chart-meta">Год: старт $250 → мин $80 → макс $350 → сейчас $93</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="70" width="210" height="53" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="82" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $92 – $262</text>
+      <div class="chart-meta">Год 2026: старт $250 → мин $80 (авг) → макс $350 (фев) → сейчас $93</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="66" width="210" height="60" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="78" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $84 – $275</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="88" width="260" height="70" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="102" fill="#00c853" font-size="11" font-weight="700">$90 – $273</text>
+        
+        <rect x="30" y="89" width="260" height="70" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="103" fill="#2196f3" font-size="11" font-weight="700">$86 – $270</text>
         
         <!-- Price path -->
-        <path d="M 30,74 L 80,127 L 160,43 L 220,123" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,97 L 100,161 L 180,59 L 260,157" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $350</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $350</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">фев</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $80</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $80</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">авг</text>
         
         <!-- Current -->
-        <circle cx="220" cy="123" r="5" fill="#00c853"/>
-        <text x="200" y="115" fill="#00c853" font-size="10" font-weight="700">Сейчас $93</text>
+        <circle cx="260" cy="157" r="6" fill="#00c853"/>
+        <text x="200" y="147" fill="#00c853" font-size="12" font-weight="700">Сейчас $93</text>
         
         <!-- Start -->
-        <circle cx="30" cy="74" r="3" fill="#9aa0a6"/>
-        <text x="5" y="68" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="97" r="4" fill="#9aa0a6"/>
+        <text x="8" y="91" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около авг и фев</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>PLTR — Palantir</h3>
-      <div class="chart-meta">Год: старт $80 → мин $50 → макс $200 → сейчас $179</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="71" width="210" height="52" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="83" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $57 – $150</text>
+      <div class="chart-meta">Год 2026: старт $80 → мин $50 (янв) → макс $200 (окт) → сейчас $179</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="44" width="210" height="71" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="56" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $72 – $197</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="89" width="260" height="69" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="103" fill="#00c853" font-size="11" font-weight="700">$56 – $156</text>
+        
+        <rect x="30" y="63" width="260" height="82" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="77" fill="#2196f3" font-size="11" font-weight="700">$74 – $193</text>
         
         <!-- Price path -->
-        <path d="M 30,110 L 80,127 L 160,43 L 220,55" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,141 L 100,161 L 180,59 L 260,73" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $200</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $200</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">окт</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $50</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $50</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">янв</text>
         
         <!-- Current -->
-        <circle cx="220" cy="55" r="5" fill="#00c853"/>
-        <text x="200" y="47" fill="#00c853" font-size="10" font-weight="700">Сейчас $179</text>
+        <circle cx="260" cy="73" r="6" fill="#00c853"/>
+        <text x="200" y="63" fill="#00c853" font-size="12" font-weight="700">Сейчас $179</text>
         
         <!-- Start -->
-        <circle cx="30" cy="110" r="3" fill="#9aa0a6"/>
-        <text x="5" y="104" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="141" r="4" fill="#9aa0a6"/>
+        <text x="8" y="135" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около янв и окт</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>CRCL — Circle</h3>
-      <div class="chart-meta">Год: старт $80 → мин $30 → макс $120 → сейчас $45</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="71" width="210" height="53" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="83" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $34 – $90</text>
+      <div class="chart-meta">Год 2026: старт $80 → мин $30 (июн) → макс $120 (март) → сейчас $45</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="73" width="210" height="45" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="85" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $40 – $88</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="88" width="260" height="69" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="102" fill="#00c853" font-size="11" font-weight="700">$34 – $94</text>
+        
+        <rect x="30" y="97" width="260" height="51" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="111" fill="#2196f3" font-size="11" font-weight="700">$41 – $86</text>
         
         <!-- Price path -->
-        <path d="M 30,80 L 80,127 L 160,43 L 220,113" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,104 L 100,161 L 180,59 L 260,144" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $120</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $120</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">март</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $30</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $30</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">июн</text>
         
         <!-- Current -->
-        <circle cx="220" cy="113" r="5" fill="#00c853"/>
-        <text x="200" y="105" fill="#00c853" font-size="10" font-weight="700">Сейчас $45</text>
+        <circle cx="260" cy="144" r="6" fill="#00c853"/>
+        <text x="200" y="134" fill="#00c853" font-size="12" font-weight="700">Сейчас $45</text>
         
         <!-- Start -->
-        <circle cx="30" cy="80" r="3" fill="#9aa0a6"/>
-        <text x="5" y="74" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="104" r="4" fill="#9aa0a6"/>
+        <text x="8" y="98" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около июн и март</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>AMD — AMD</h3>
-      <div class="chart-meta">Год: старт $200 → мин $120 → макс $550 → сейчас $447</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="70" width="210" height="54" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="82" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $138 – $412</text>
+      <div class="chart-meta">Год 2026: старт $200 → мин $120 (янв) → макс $550 (ноя) → сейчас $447</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="54" width="210" height="61" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="66" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $180 – $492</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="87" width="260" height="71" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="101" fill="#00c853" font-size="11" font-weight="700">$134 – $429</text>
+        
+        <rect x="30" y="75" width="260" height="72" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="89" fill="#2196f3" font-size="11" font-weight="700">$184 – $483</text>
         
         <!-- Price path -->
-        <path d="M 30,112 L 80,127 L 160,43 L 220,63" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,142 L 100,161 L 180,59 L 260,83" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $550</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $550</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">ноя</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $120</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $120</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">янв</text>
         
         <!-- Current -->
-        <circle cx="220" cy="63" r="5" fill="#00c853"/>
-        <text x="200" y="55" fill="#00c853" font-size="10" font-weight="700">Сейчас $447</text>
+        <circle cx="260" cy="83" r="6" fill="#00c853"/>
+        <text x="200" y="73" fill="#00c853" font-size="12" font-weight="700">Сейчас $447</text>
         
         <!-- Start -->
-        <circle cx="30" cy="112" r="3" fill="#9aa0a6"/>
-        <text x="5" y="106" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="142" r="4" fill="#9aa0a6"/>
+        <text x="8" y="136" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около янв и ноя</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>SNDK — Sandisk</h3>
-      <div class="chart-meta">Год: старт $100 → мин $60 → макс $1800 → сейчас $817</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="65" width="210" height="62" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="77" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $69 – $1350</text>
+      <div class="chart-meta">Год 2026: старт $100 → мин $60 (янв) → макс $1800 (окт) → сейчас $817</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="87" width="210" height="39" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="99" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $90 – $899</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="82" width="260" height="79" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="96" fill="#00c853" font-size="11" font-weight="700">$67 – $1404</text>
+        
+        <rect x="30" y="113" width="260" height="47" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="127" fill="#2196f3" font-size="11" font-weight="700">$92 – $882</text>
         
         <!-- Price path -->
-        <path d="M 30,125 L 80,127 L 160,43 L 220,90" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,159 L 100,161 L 180,59 L 260,117" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $1800</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $1800</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">окт</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $60</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $60</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">янв</text>
         
         <!-- Current -->
-        <circle cx="220" cy="90" r="5" fill="#00c853"/>
-        <text x="200" y="82" fill="#00c853" font-size="10" font-weight="700">Сейчас $817</text>
+        <circle cx="260" cy="117" r="6" fill="#00c853"/>
+        <text x="200" y="107" fill="#00c853" font-size="12" font-weight="700">Сейчас $817</text>
         
         <!-- Start -->
-        <circle cx="30" cy="125" r="3" fill="#9aa0a6"/>
-        <text x="5" y="119" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="159" r="4" fill="#9aa0a6"/>
+        <text x="8" y="153" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около янв и окт</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>MSFT — Microsoft</h3>
-      <div class="chart-meta">Год: старт $480 → мин $350 → макс $520 → сейчас $452</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="107" width="210" height="6" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="119" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $402 – $390</text>
+      <div class="chart-meta">Год 2026: старт $480 → мин $350 (апр) → макс $520 (ноя) → сейчас $452</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="39" width="210" height="60" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="51" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $407 – $528</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="128" width="260" height="8" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="142" fill="#00c853" font-size="11" font-weight="700">$392 – $406</text>
+        
+        <rect x="30" y="60" width="260" height="62" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="74" fill="#2196f3" font-size="11" font-weight="700">$416 – $518</text>
         
         <!-- Price path -->
-        <path d="M 30,63 L 80,127 L 160,43 L 220,77" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,83 L 100,161 L 180,59 L 260,100" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $520</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $520</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">ноя</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $350</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $350</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">апр</text>
         
         <!-- Current -->
-        <circle cx="220" cy="77" r="5" fill="#00c853"/>
-        <text x="200" y="69" fill="#00c853" font-size="10" font-weight="700">Сейчас $452</text>
+        <circle cx="260" cy="100" r="6" fill="#00c853"/>
+        <text x="200" y="90" fill="#00c853" font-size="12" font-weight="700">Сейчас $452</text>
         
         <!-- Start -->
-        <circle cx="30" cy="63" r="3" fill="#9aa0a6"/>
-        <text x="5" y="57" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="83" r="4" fill="#9aa0a6"/>
+        <text x="8" y="77" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около апр и ноя</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
     <div class="big-chart-card">
       <h3>TSM — TSMC</h3>
-      <div class="chart-meta">Год: старт $290 → мин $220 → макс $400 → сейчас $360</div>
-      <svg viewBox="0 0 260 160" class="big-year-chart">
-        <!-- Background -->
-        <rect width="260" height="160" fill="#0f1419" rx="8"/>
-        <!-- Range bands with labels -->
-        <rect x="25" y="90" width="210" height="22" fill="#00c853" opacity="0.22" rx="3"/>
-        <text x="28" y="102" fill="#00c853" font-size="9" font-weight="600">Диапазон 1: $253 – $300</text>
+      <div class="chart-meta">Год 2026: старт $290 → мин $220 (март) → макс $400 (ноя) → сейчас $360</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
         
-        <rect x="25" y="45" width="210" height="63" fill="#2196f3" opacity="0.18" rx="3"/>
-        <text x="28" y="57" fill="#2196f3" font-size="9" font-weight="600">Диапазон 2: $261 – $396</text>
+        <!-- Time axis labels -->
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        
+        <!-- Range bands with price labels -->
+        <rect x="30" y="109" width="260" height="38" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="123" fill="#00c853" font-size="11" font-weight="700">$246 – $312</text>
+        
+        <rect x="30" y="65" width="260" height="70" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="79" fill="#2196f3" font-size="11" font-weight="700">$267 – $389</text>
         
         <!-- Price path -->
-        <path d="M 30,94 L 80,127 L 160,43 L 220,61" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 40,121 L 100,161 L 180,59 L 260,81" fill="none" stroke="#81d4fa" stroke-width="2.8" stroke-linejoin="round"/>
         
-        <!-- High point -->
-        <circle cx="160" cy="43" r="4" fill="#ff5252"/>
-        <text x="165" y="37" fill="#ff5252" font-size="10" font-weight="700">MAX $400</text>
+        <!-- High -->
+        <circle cx="180" cy="59" r="5" fill="#ff5252"/>
+        <text x="188" y="51" fill="#ff5252" font-size="11" font-weight="700">MAX $400</text>
+        <text x="188" y="65" fill="#ff5252" font-size="9">ноя</text>
         
-        <!-- Low point -->
-        <circle cx="80" cy="127" r="4" fill="#ff9800"/>
-        <text x="85" y="141" fill="#ff9800" font-size="10" font-weight="700">MIN $220</text>
+        <!-- Low -->
+        <circle cx="100" cy="161" r="5" fill="#ff9800"/>
+        <text x="108" y="177" fill="#ff9800" font-size="11" font-weight="700">MIN $220</text>
+        <text x="108" y="189" fill="#ff9800" font-size="9">март</text>
         
         <!-- Current -->
-        <circle cx="220" cy="61" r="5" fill="#00c853"/>
-        <text x="200" y="53" fill="#00c853" font-size="10" font-weight="700">Сейчас $360</text>
+        <circle cx="260" cy="81" r="6" fill="#00c853"/>
+        <text x="200" y="71" fill="#00c853" font-size="12" font-weight="700">Сейчас $360</text>
         
         <!-- Start -->
-        <circle cx="30" cy="94" r="3" fill="#9aa0a6"/>
-        <text x="5" y="88" fill="#9aa0a6" font-size="9">Старт</text>
+        <circle cx="40" cy="121" r="4" fill="#9aa0a6"/>
+        <text x="8" y="115" fill="#9aa0a6" font-size="10">Старт</text>
       </svg>
+      <div class="time-note">≈ 5–7 мес in-range · вне диапазона около март и ноя</div>
       <div class="range-legend">
-        <span class="leg green">Зелёный диапазон</span> — чаще in-range в середине года<br>
-        <span class="leg blue">Синий диапазон</span> — вокруг стартовой и текущей цены
+        <span class="leg green">Зелёный</span> — основной рабочий диапазон · 
+        <span class="leg blue">Синий</span> — вокруг текущей зоны<br>
+        Вне диапазона примерно в периоды минимума и максимума (см. подписи месяцев)
       </div>
     </div>
     
