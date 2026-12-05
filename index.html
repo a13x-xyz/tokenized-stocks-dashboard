@@ -72,7 +72,7 @@
 <div class="container">
   <header>
     <h1>Токенизированные акции</h1>
-    <p>Dashboard по 13 активам на Robinhood Chain • Ликвидность, аналитика, безопасность и объяснения</p>
+    <p>Dashboard по 14 активам на Robinhood Chain • Ликвидность, аналитика, безопасность и объяснения</p>
     <p style="margin-top:10px; font-size:0.9rem;">Обновлено 5 декабря 2026 • Официальные адреса из документации Robinhood</p>
   </header>
 
@@ -82,7 +82,8 @@
     <table>
       <thead><tr><th>Тикер</th><th>Название</th><th>Цена (скрин)</th><th>Изменение</th><th>Ликвидность</th><th>Комментарий</th></tr></thead>
       <tbody>
-        <tr><td><b>TSLA</b></td><td>Tesla</td><td>~ $390</td><td class="negative">—</td><td class="liq-high">высокая</td><td>EV / AI / роботы</td></tr>
+        <tr><td><b>TSLA</b></td><td>Tesla</td><td>$410.65</td><td class="negative">−3.32%</td><td class="liq-high">~$1.0M+</td><td>EV / AI / роботы</td></tr>
+        <tr><td><b>GOOGL</b></td><td>Alphabet (Google)</td><td>$285.39</td><td class="negative">−2.17%</td><td>$559K</td><td>Search / AI / Cloud</td></tr>
         <tr><td><b>NVDA</b></td><td>NVIDIA</td><td>$138.64</td><td class="negative">−7.65%</td><td class="liq-high">$8.1M</td><td>Самая глубокая</td></tr>
         <tr><td><b>META</b></td><td>Meta Platforms</td><td>$632.75</td><td class="positive">+0.70%</td><td class="liq-high">$2.57M</td><td>Единственный в плюсе</td></tr>
         <tr><td><b>QQQ</b></td><td>Invesco QQQ</td><td>$656.60</td><td class="negative">−2.25%</td><td>$2.56M</td><td>Индекс Nasdaq</td></tr>
@@ -107,6 +108,7 @@
       <thead><tr><th>Тикер</th><th>Название</th><th>Контрактный адрес</th></tr></thead>
       <tbody>
         <tr><td><b>TSLA</b></td><td>Tesla</td><td class="addr">0x322F0929c4625eD5bAd873c95208D54E1c003b2d</td></tr>
+        <tr><td><b>GOOGL</b></td><td>Alphabet (Google)</td><td class="addr">0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3</td></tr>
         <tr><td><b>NVDA</b></td><td>NVIDIA</td><td class="addr">0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC</td></tr>
         <tr><td><b>QQQ</b></td><td>Invesco QQQ</td><td class="addr">0xD5f3879160bc7c32ebb4dC785F8a4F505888de68</td></tr>
         <tr><td><b>META</b></td><td>Meta Platforms</td><td class="addr">0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35</td></tr>
@@ -169,6 +171,34 @@
     <p>Крупные годовые графики (2026) с временной шкалой. Показаны максимум, минимум (с примерным месяцем), старт и текущая цена. Диапазоны подписаны цифрами. Внизу — оценка, сколько примерно месяцев цена находилась внутри диапазона.</p>
     <div class="note">Иллюстрация на основе публичных 52-недельных экстремумов. Времена минимума/максимума приблизительные. Для реальной торговли используй точные данные и бэктест.</div>
     <div class="big-chart-grid">
+      <div class="big-chart-card">
+      <h3>GOOGL — Alphabet (Google)</h3>
+      <div class="chart-meta">Год 2026: старт ~$320 → мин ~$240 → макс ~$350 → сейчас $285</div>
+      <svg viewBox="0 0 320 210" class="big-year-chart">
+        <rect width="320" height="210" fill="#0f1419" rx="10"/>
+        <text x="40" y="198" fill="#9aa0a6" font-size="10">дек 25</text>
+        <text x="90" y="198" fill="#9aa0a6" font-size="10">март</text>
+        <text x="150" y="198" fill="#9aa0a6" font-size="10">июнь</text>
+        <text x="210" y="198" fill="#9aa0a6" font-size="10">сен</text>
+        <text x="255" y="198" fill="#9aa0a6" font-size="10">дек 26</text>
+        <line x1="30" y1="188" x2="290" y2="188" stroke="#2d3748" stroke-width="1"/>
+        <rect x="30" y="70" width="260" height="40" fill="#00c853" opacity="0.25" rx="4"/>
+        <text x="35" y="84" fill="#00c853" font-size="11" font-weight="700">$250 – $310</text>
+        <rect x="30" y="100" width="260" height="30" fill="#2196f3" opacity="0.20" rx="4"/>
+        <text x="35" y="114" fill="#2196f3" font-size="11" font-weight="700">$270 – $300</text>
+        <path d="M 40,90 L 100,140 L 180,50 L 260,95" fill="none" stroke="#81d4fa" stroke-width="2.8"/>
+        <circle cx="180" cy="50" r="5" fill="#ff5252"/>
+        <text x="188" y="42" fill="#ff5252" font-size="11" font-weight="700">MAX $350</text>
+        <circle cx="100" cy="140" r="5" fill="#ff9800"/>
+        <text x="108" y="156" fill="#ff9800" font-size="11" font-weight="700">MIN $240</text>
+        <circle cx="260" cy="95" r="6" fill="#00c853"/>
+        <text x="190" y="85" fill="#00c853" font-size="12" font-weight="700">Сейчас $285</text>
+        <circle cx="40" cy="90" r="4" fill="#9aa0a6"/>
+      </svg>
+      <div class="time-note">≈ 6–8 мес in-range · вне диапазона около минимума (май–июнь) и максимума (сен)</div>
+      <div class="range-legend"><span class="leg green">Зелёный</span> — основной рабочий диапазон · <span class="leg blue">Синий</span> — вокруг текущей зоны</div>
+    </div>
+
       
     <div class="big-chart-card">
       <h3>TSLA — Tesla</h3>
@@ -907,6 +937,7 @@
     <p>Краткий консенсус аналитиков по базовым акциям. Это не рекомендация.</p>
     <div class="card-grid">
       <div class="mini-card"><h4>TSLA — Tesla</h4><p>Высокая волатильность. Цели аналитиков сильно разнятся. Фокус на роботакси, Optimus и энергосектор.</p></div>
+      <div class="mini-card"><h4>GOOGL — Alphabet</h4><p>Стабильный кэш-генератор. Search + YouTube + Cloud + AI. Консенсус умеренно позитивный. Ликвидность ниже топа, но достаточная.</p></div>
       <div class="mini-card"><h4>NVDA — NVIDIA</h4><p>Медиана целей ~$225–260. Много Buy. Сильный рост от AI.</p></div>
       <div class="mini-card"><h4>MU / SNDK — Память</h4><p>Высокий потенциал. Циклический сектор. Спрос от AI.</p></div>
       <div class="mini-card"><h4>META, AMZN, MSFT</h4><p>Стабильные гиганты. Цели обычно +30–40%.</p></div>
