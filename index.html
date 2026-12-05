@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Токенизированные акции на Robinhood Chain — Dashboard</title>
+<style>
+  :root { --bg: #0f1419; --card: #1a2332; --accent: #00c853; --accent2: #2196f3; --text: #e8eaed; --muted: #9aa0a6; --red: #f44336; --green: #4caf50; --border: #2d3748; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  header { text-align: center; padding: 40px 20px; background: linear-gradient(135deg, #1a2332 0%, #0d1b2a 100%); border-radius: 16px; margin-bottom: 30px; border: 1px solid var(--border); }
+  header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+  header p { color: var(--muted); font-size: 1.1rem; }
+  .section { background: var(--card); border-radius: 16px; padding: 28px; margin-bottom: 24px; border: 1px solid var(--border); }
+  h2 { font-size: 1.6rem; margin-bottom: 16px; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  h3 { margin: 20px 0 10px; color: var(--accent2); }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+  th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: #121c28; color: var(--accent); font-weight: 600; }
+  tr:hover { background: #222d3d; }
+  .positive { color: var(--green); font-weight: 600; }
+  .negative { color: var(--red); font-weight: 600; }
+  .liq-high { color: #00e676; }
+  .note { background: #1e2a3a; padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 0.92rem; color: var(--muted); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0; }
+  .mini-card { background: #121c28; padding: 16px; border-radius: 12px; border: 1px solid var(--border); }
+  .mini-card h4 { color: var(--accent); margin-bottom: 8px; }
+  ul, ol { padding-left: 20px; margin: 10px 0; }
+  li { margin: 6px 0; }
+  .warning { background: #3d1f1f; border-left: 4px solid var(--red); padding: 14px 16px; border-radius: 8px; margin: 12px 0; }
+  .tip { background: #1a2e1a; border-left: 4px solid var(--green); padding: 14px 16px; border-radius: 8px; margin: 12px 0; }
+  footer { text-align: center; padding: 30px; color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 600px) { header h1 { font-size: 1.6rem; } table { font-size: 0.85rem; } th, td { padding: 8px 6px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Токенизированные акции</h1>
+    <p>Dashboard по 12 активам на Robinhood Chain • Ликвидность, аналитика, простые объяснения</p>
+    <p style="margin-top:10px; font-size:0.9rem;">Данные по ликвидности — на момент скриншотов (4–5 декабря 2026). Аналитика — консенсус аналитиков на горизонт ~1 год.</p>
+  </header>
+  <div class="section">
+    <h2>📊 Таблица по ликвидности</h2>
+    <p>Ликвидность показана как «Liq» на BirdEye (это в основном ликвидность в пулах Uniswap на Robinhood Chain). Uniswap контролирует ~99% DEX-ликвидности токенизированных акций на этой цепи.</p>
+    <table>
+      <thead><tr><th>Тикер</th><th>Название</th><th>Цена (скрин)</th><th>Изменение</th><th>Ликвидность</th><th>Комментарий</th></tr></thead>
+      <tbody>
+        <tr><td><b>NVDA</b></td><td>NVIDIA</td><td>$138.64</td><td class="negative">−7.65%</td><td class="liq-high">$8.1M</td><td>Самая глубокая</td></tr>
+        <tr><td><b>META</b></td><td>Meta Platforms</td><td>$632.75</td><td class="positive">+0.70%</td><td class="liq-high">$2.57M</td><td>Единственный в плюсе</td></tr>
+        <tr><td><b>QQQ</b></td><td>Invesco QQQ</td><td>$656.60</td><td class="negative">−2.25%</td><td>$2.56M</td><td>Индекс Nasdaq</td></tr>
+        <tr><td><b>MU</b></td><td>Micron Technology</td><td>$723.65</td><td class="negative">−5.96%</td><td>$1.57M</td><td>Память / AI</td></tr>
+        <tr><td><b>AMZN</b></td><td>Amazon</td><td>$253.14</td><td class="negative">−2.18%</td><td>$1.15M</td><td></td></tr>
+        <tr><td><b>COIN</b></td><td>Coinbase</td><td>$92.53</td><td class="negative">−5.85%</td><td>$879K</td><td>Крипто-биржа</td></tr>
+        <tr><td><b>PLTR</b></td><td>Palantir</td><td>$178.89</td><td class="negative">−1.50%</td><td>$810K</td><td>AI / данные</td></tr>
+        <tr><td><b>CRCL</b></td><td>Circle</td><td>$44.92</td><td class="negative">−2.76%</td><td>$609K</td><td>USDC issuer</td></tr>
+        <tr><td><b>AMD</b></td><td>AMD</td><td>$447.24</td><td class="negative">−8.72%</td><td>$588K</td><td>Сильное падение</td></tr>
+        <tr><td><b>SNDK</b></td><td>Sandisk</td><td>$817.30</td><td class="negative">−4.74%</td><td>$311K</td><td>Память NAND</td></tr>
+        <tr><td><b>MSFT</b></td><td>Microsoft</td><td>$451.61</td><td class="negative">−3.35%</td><td>$290K</td><td></td></tr>
+        <tr><td><b>TSM</b></td><td>Taiwan Semiconductor</td><td>$360.07</td><td class="negative">−4.68%</td><td>$285K</td><td>Foundry</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Важно:</b> Это ликвидность в DEX-пулах (в основном Uniswap V3/V4) на Robinhood Chain. «Залито» — это деньги, которые люди вложили в пулы для обмена. Чем больше ликвидность — тем меньше проскальзывание при крупных сделках.</div>
+  </div>
+  <div class="section">
+    <h2>📈 Аналитика и цели на 1 год</h2>
+    <p>Краткий консенсус аналитиков по базовым акциям (не по токенам). Горизонт ~12 месяцев. Это не рекомендация, а сводка публичных оценок.</p>
+    <div class="card-grid">
+      <div class="mini-card"><h4>NVDA — NVIDIA</h4><p>Медиана целей ~$225–260. Много Buy. Сильный рост выручки от AI.</p></div>
+      <div class="mini-card"><h4>MU / SNDK — Память</h4><p>Высокий потенциал upside. Циклический сектор. Аналитики видят рост от AI-спроса.</p></div>
+      <div class="mini-card"><h4>META, AMZN, MSFT</h4><p>Стабильные гиганты. Цели обычно +30–40%.</p></div>
+      <div class="mini-card"><h4>PLTR, AMD, TSM</h4><p>AI-инфраструктура. Умеренный-высокий upside.</p></div>
+      <div class="mini-card"><h4>COIN / CRCL</h4><p>Связаны с криптой. Высокая волатильность.</p></div>
+      <div class="mini-card"><h4>QQQ</h4><p>Индекс. Диверсификация. Меньше риск отдельной компании.</p></div>
+    </div>
+    <h3>Классификация самых интересных на 1 год</h3>
+    <ul>
+      <li><b>Высокий потенциал + высокий риск:</b> MU, SNDK, NVDA, AMD, PLTR</li>
+      <li><b>Сбалансированные:</b> META, AMZN, MSFT, TSM</li>
+      <li><b>Крипто-связанные:</b> COIN, CRCL</li>
+      <li><b>Более защитные:</b> QQQ</li>
+    </ul>
+    <div class="note">Это не инвестиционный совет. Цены токенов могут отличаться от биржевых.</div>
+  </div>
+  <div class="section">
+    <h2>🔐 Что такое кошелёк и 12 слов</h2>
+    <p><b>Кошелёк</b> — это как сейф для твоих цифровых денег. Деньги лежат в блокчейне. Кошелёк — это ключ, который позволяет ими управлять.</p>
+    <div class="tip"><b>12 слов (seed phrase)</b> — это главный ключ от всего сейфа. Если у кого-то есть эти 12 слов — он может увести все твои деньги. Никому их не говори. Никогда.</div>
+    <h3>Как могут украсть?</h3>
+    <ul>
+      <li>Фишинг: фейковый сайт или письмо «подтвердите кошелёк» — просят ввести 12 слов.</li>
+      <li>Вирус на компьютере/телефоне.</li>
+      <li>Потерял устройство, а 12 слов были в заметках или облаке.</li>
+      <li>Кто-то увидел или ты отправил слова.</li>
+    </ul>
+    <div class="warning"><b>Правило:</b> 12 слов пишешь на бумаге и прячешь в безопасном месте. Не фотографируешь, не сохраняешь в интернете, не отправляешь никому. Если потерял 12 слов — деньги потеряны навсегда. Если кто-то их узнал — деньги могут увести в любой момент.</div>
+  </div>
+  <div class="section">
+    <h2>🦄 Что такое Uniswap и заработок на ликвидности</h2>
+    <p><b>Uniswap</b> — это биржа без посредников. Люди сами кладут деньги в «пул». Другие обменивают токены. Ты получаешь комиссию за каждый обмен.</p>
+    <h3>Почему зарабатываешь?</h3>
+    <p>Каждый раз, когда кто-то меняет один токен на другой в твоём пуле, он платит маленькую комиссию. Эта комиссия делится между теми, кто положил ликвидность.</p>
+    <h3>Торговые диапазоны</h3>
+    <p>В Uniswap V3/V4 ты можешь указать диапазон цен, в котором твои деньги работают. Например, «я хочу зарабатывать только когда цена между $130 и $150».</p>
+    <ul>
+      <li><b>Плюс:</b> выше доходность, если цена остаётся в диапазоне.</li>
+      <li><b>Минус:</b> если цена выйдет за диапазон — твои деньги перестают зарабатывать и могут превратиться в один токен (имперманентная потеря).</li>
+    </ul>
+    <div class="note">На Robinhood Chain большинство ликвидности токенизированных акций именно в Uniswap.</div>
+  </div>
+  <div class="section">
+    <h2>🪶 Что такое Robinhood Chain</h2>
+    <p><b>Robinhood Chain</b> — это собственный блокчейн компании Robinhood (Ethereum Layer 2 на базе Arbitrum). Запущен в июле 2026 года.</p>
+    <h3>Зачем он нужен?</h3>
+    <ul>
+      <li>Торговать токенизированными акциями 24/7.</li>
+      <li>Использовать их в DeFi: ликвидность, залог и т.д.</li>
+      <li>Быстрее и дешевле, чем основной Ethereum.</li>
+    </ul>
+    <h3>Как работает с обычным Robinhood?</h3>
+    <p>Robinhood выпускает Stock Tokens. Они обеспечены реальными акциями у кастодиана. Но ты не становишься акционером — у тебя экономическая экспозиция. Токены можно переводить в обычный крипто-кошелёк и торговать на Uniswap.</p>
+    <p>Идея: соединить привычный брокерский опыт Robinhood с открытым DeFi-миром.</p>
+    <div class="note">Токены доступны в основном нерезидентам США. Это не полноценные акции с правом голоса.</div>
+  </div>
+  <footer>Данные по ликвидности — на момент скриншотов (начало декабря 2026).<br>Аналитика — публичные консенсусы аналитиков. Это не инвестиционный совет.</footer>
+</div>
+</body>
+</html>
